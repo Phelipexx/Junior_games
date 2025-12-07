@@ -1,0 +1,94 @@
+/* --- Estilos da Página de Login do Admin --- */
+
+/* Fundo */
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #2b5876, #4e4376);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Caixa de Login */
+.login-container {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    width: 350px;
+    max-width: 90%; /* Importante para funcionar no mobile */
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+/* Título */
+.login-container h2 {
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 24px;
+}
+
+/* Inputs */
+.login-container input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.login-container input:focus {
+    border-color: #4e4376;
+}
+
+/* Botão */
+.login-container button {
+    width: 100%;
+    padding: 14px;
+    background: #4e4376;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-container button:hover {
+    background: #2b5876;
+}
+
+/* Erro */
+.erro {
+    color: red;
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVIDADE PARA CELULAR */
+@media (max-width: 480px) {
+    body {
+        height: auto;
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    .login-container {
+        width: 90%;
+        padding: 25px;
+    }
+
+    .login-container h2 {
+        font-size: 22px;
+    }
+
+    .login-container input,
+    .login-container button {
+        font-size: 17px;
+        padding: 16px;
+    }
+}

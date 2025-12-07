@@ -1,0 +1,202 @@
+{% extends "homepage.html" %}
+
+{% block style %}
+    {{ super() }} <!-- Isso herda o CSS da navbar que estava faltando -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/carrinho.css') }}">
+{% endblock %}
+
+{% block main1 %}
+    <h2 class="carrinho-titulo">Meu Carrinho</h2>
+
+    {% if not itens_carrinho %}
+        <div class="carrinho-vazio">
+            <p>Seu carrinho está vazio.</p>
+            <a href="{{ url_for('app_routes.homepage') }}" class="btn-checkout">Continuar comprando</a>
+        </div>
+    {% else %}
+
+    <!-- O 'data-subtotal' está agora neste 'form', com um 'id' -->
+    <form action="{{ url_for('app_routes.selecionar_pagamento') }}" method="POST" id="carrinho-form" data-subtotal="{{ subtotal }}">
+
+        <div class="lista-itens">
+            {% for item in itens_carrinho %}
+            <div class="cart-item">
+                <img src="{{ url_for('static', filename='imagens/jogos/' + item.jogo.imagem) }}" alt="{{ item.jogo.nome }}" class="item-img">
+                
+                <div class="item-details">
+                    <span class="item-title">{{ item.jogo.nome }}</span>
+                    <a href="{{ url_for('app_routes.excluir_item_carrinho', item_id=item.id) }}" class="btn-excluir">excluir</a>
+                    <span class="item-price">R$ {{ "%.2f"|format(item.jogo.preco * item.quantidade)|replace('.', ',') }}</span>
+                    
+                    <!-- Seletor de Quantidade funcional -->
+                    <div class="quantity-selector">
+                        <a href="{{ url_for('app_routes.atualizar_carrinho', item_id=item.id, acao='diminuir') }}" class="btn-qty">-</a>
+                        <span class="qty-display">{{ item.quantidade }}</span>
+                        <a href="{{ url_for('app_routes.atualizar_carrinho', item_id=item.id, acao='aumentar') }}" class="btn-qty">+</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- [NOVO CARD] Dados Pessoais -->
+        <div class="customer-details-card">
+            <h3>Seus Dados (Para Retirada e Entrega)</h3>
+            
+            <!-- Campo Nome Completo com Floating Label -->
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="nome_comprador" name="nome_comprador" placeholder="Seu nome completo" required>
+                <label for="nome_comprador">Nome Completo</label>
+            </div>
+            
+            <!-- Campo Telefone com Floating Label -->
+            <div class="form-floating mb-3">
+                <input type="tel" class="form-control" id="telefone_comprador" name="telefone_comprador" placeholder="(99) 99999-9999" required>
+                <label for="telefone_comprador">Telefone (WhatsApp)</label>
+            </div>
+            
+            <!-- Campo CPF com Floating Label -->
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="cpf_comprador" name="cpf_comprador" placeholder="Seu CPF (para confirmação)" required>
+                <label for="cpf_comprador">CPF</label>
+            </div>
+        </div>
+        <!-- Fim do Novo Card -->
+
+        <!-- Opções de Entrega -->
+        <div class="shipping-options-card">
+            <h3>Opções de Entrega</h3>
+            <div class="radio-group">
+                <input type="radio" id="frete" name="tipo_entrega" value="frete" checked>
+                <label for="frete">Frete (R$ 10,00)</label>
+            </div>
+            <div class="radio-group">
+                <input type="radio" id="retirada" name="tipo_entrega" value="retirada">
+                <label for="retirada">Retirar na Loja (Grátis)</label>
+            </div>
+
+            <!-- Campo de Endereço -->
+            <div id="endereco-container" class="endereco-container">
+                <div class="form-floating">
+                    <textarea class="form-control" placeholder="Digite seu endereço completo" id="endereco" name="endereco" style="height: 100px"></textarea>
+                    <label for="endereco">Endereço de Entrega</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumo da Compra -->
+        <div class="summary-card">
+            <h2>Resumo da compra</h2>
+            <div class="summary-line">
+                <span>Produtos</span>
+                <span id="subtotal-display">R$ {{ "%.2f"|format(subtotal)|replace('.', ',') }}</span>
+            </div>
+            <div class="summary-line">
+                <span>Frete</span>
+                <span id="frete-display">R$ 10,00</span>
+            </div>
+            <div class="summary-line total">
+                <span>Total</span>
+                <!-- O valor inicial é calculado com o frete -->
+                <span id="total-display">R$ {{ "%.2f"|format(subtotal + 10.0)|replace('.', ',') }}</span>
+            </div>
+            <button type="submit" class="btn-checkout">Continuar a compra</button>
+        </div>
+
+    </form>
+    {% endif %}
+
+<!-- O Script agora lê o 'data-subtotal' do 'carrinho-form' -->
+<script>
+    // Procura o elemento '#carrinho-form' que tem o 'data-subtotal'
+    const formElement = document.getElementById('carrinho-form');
+    
+    // Verifica se o formulário existe antes de tentar ler
+    let subtotalValue = 0;
+    if (formElement) {
+        subtotalValue = formElement.dataset.subtotal ? parseFloat(formElement.dataset.subtotal) : 0;
+    }
+    
+    // Define o subtotal. Se 'subtotalValue' for 'NaN', ele usa 0.
+    const subtotal = isNaN(subtotalValue) ? 0 : subtotalValue; 
+    const freteFixo = 10.0;
+
+    // Elementos da DOM
+    const radioFrete = document.getElementById('frete');
+    const radioRetirada = document.getElementById('retirada');
+    const freteDisplay = document.getElementById('frete-display');
+    const totalDisplay = document.getElementById('total-display');
+    const enderecoContainer = document.getElementById('endereco-container');
+    const enderecoTextarea = document.getElementById('endereco');
+
+    function atualizarResumo() {
+        // Garante que os elementos existem antes de tentar usá-los (evita erros se o carrinho estiver vazio)
+        if (!radioFrete || !radioRetirada) {
+            return;
+        }
+
+        let freteAtual = 0;
+        
+        if (radioFrete.checked) {
+            // [CÁLCULO DO FRETE]
+            freteAtual = freteFixo;
+            freteDisplay.innerText = "R$ 10,00";
+            freteDisplay.style.color = "#333";
+            freteDisplay.style.fontWeight = "normal";
+            
+            enderecoContainer.style.display = 'block';
+            enderecoTextarea.required = true;
+
+        } else if (radioRetirada.checked) {
+            // [CÁLCULO GRÁTIS]
+            freteAtual = 0;
+            freteDisplay.innerText = "GRÁTIS";
+            freteDisplay.style.color = "#8CC63F"; // Verde
+            freteDisplay.style.fontWeight = "bold";
+
+            enderecoContainer.style.display = 'none';
+            enderecoTextarea.required = false;
+        }
+
+        // [ATUALIZA O TOTAL]
+        let total = subtotal + freteAtual; // Agora 'subtotal' é um número
+        totalDisplay.innerText = "R$ " + total.toFixed(2).replace('.', ',');
+    }
+
+    // Adiciona os 'escutadores' de eventos
+    if (radioFrete && radioRetirada) {
+        radioFrete.addEventListener('change', atualizarResumo);
+        radioRetirada.addEventListener('change', atualizarResumo);
+    }
+
+    // Garante que o estado inicial (com Frete marcado) esteja correto
+    document.addEventListener('DOMContentLoaded', atualizarResumo);
+</script>
+
+<!-- 1. Adiciona a biblioteca IMask.js via CDN -->
+<script src="https://unpkg.com/imask"></script>
+
+<!-- 2. Script para aplicar a máscara -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Encontra o elemento do input de telefone
+        const phoneInput = document.getElementById('telefone_comprador');
+
+        // Aplica a máscara se o elemento for encontrado
+        if (phoneInput) {
+            const phoneMask = IMask(phoneInput, {
+                mask: '(00) 00000-0000'
+            });
+        }
+
+        // Encontra o elemento do input de CPF
+        const cpfInput = document.getElementById('cpf_comprador');
+        if (cpfInput) {
+            const cpfMask = IMask(cpfInput, {
+                mask: '000.000.000-00'
+            });
+        }
+    });
+</script>
+
+{% endblock %}

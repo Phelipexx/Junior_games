@@ -1,0 +1,62 @@
+{% extends "homepage.html" %}
+
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/homepage.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_jogos.css') }}">
+{% endblock %}
+
+{% block header %}
+    <header class="main-header">
+        <img src="{{ url_for('static', filename='imagens/logo.png') }}" alt="Junior Games Logo" class="banner-logo">
+    </header>
+    
+    <nav class="main-nav">
+        <!-- Botão Voltar -> Vai para o Dashboard -->
+        <a href="{{ url_for('app_routes.admin_dashboard') }}" class="btn-icon back-button">
+            <img src="{{ url_for('static', filename='imagens/icone-voltar.png') }}" alt="Voltar" class="nav-icon">
+        </a>
+        
+        <!-- Botão Sair (Logout) -->
+        <a href="{{ url_for('app_routes.admin_logout') }}" class="btn-icon cart-button" style="border-radius: 15px; width: auto; padding: 0 15px; font-weight: bold; font-size: 0.9rem; color: #d32f2f; text-decoration: none;">
+            Sair
+        </a>
+    </nav>
+{% endblock %}
+
+{% block main1 %}
+<main class="admin-jogos-container">
+    <h2 class="admin-jogos-titulo">Gerenciar Jogos</h2>
+
+    <div class="jogos-lista">
+        {% if jogos %}
+            {% for jogo in jogos %}
+            <div class="jogo-item">
+                <img src="{{ url_for('static', filename='imagens/jogos/' + jogo.imagem) }}" alt="{{ jogo.nome }}" class="jogo-img">
+                
+                <div class="jogo-detalhes">
+                    <h3 class="jogo-nome">{{ jogo.nome }}</h3>
+                    <span class="jogo-plataforma">{{ jogo.plataforma|upper }}</span>
+                    <p class="jogo-preco">R$ {{ "%.2f"|format(jogo.preco)|replace('.', ',') }}</p>
+                </div>
+                
+                <div class="jogo-acoes">
+                    <a href="{{ url_for('app_routes.admin_editar_jogo', jogo_id=jogo.id) }}" class="btn-acao btn-editar">Editar</a>
+                    <a href="{{ url_for('app_routes.admin_excluir_jogo', jogo_id=jogo.id) }}" class="btn-acao btn-excluir" onclick="return confirm('Tem certeza que deseja excluir este jogo?');">Excluir</a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align: center;">Nenhum jogo cadastrado.</p>
+        {% endif %}
+    </div>
+    
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="{{ url_for('app_routes.admin_adicionar') }}" class="btn-adicionar-novo">Adicionar Novo Jogo</a>
+    </div>
+
+</main>
+{% endblock %}
+
+{% block footer %}
+    <!-- Rodapé vazio -->
+{% endblock %}

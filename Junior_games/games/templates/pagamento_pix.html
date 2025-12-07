@@ -1,0 +1,90 @@
+{% extends "homepage.html" %}
+
+{% block style %}
+    {{ super() }} <!-- Herda o CSS da navbar animada -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/carrinho.css') }}">
+{% endblock %}
+
+{% block main1 %}
+<main>
+    <!-- Usando o mesmo estilo do Resumo da Compra -->
+    <div class="summary-card" style="margin-top: 30px;">
+        <h2 class="catalogo-titulo" style="font-size: 1.5rem;">Pague com PIX</h2>
+        
+        <p class="pix-total-info">Valor total a pagar:</p>
+        <p class="pix-total-valor">R$ {{ "%.2f"|format(pedido.valor_total)|replace('.', ',') }}</p>
+
+        <!-- QR Code Falso (SVG) -->
+        <div class="pix-qr-code">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#000" d="M0 0h30v30H0z M70 0h30v30H70z M0 70h30v30H0z M10 10h10v10H10z M80 10h10v10H80z M10 80h10v10H10z M35 0h10v10H35z M55 0h10v10H55z M35 90h10v10H35z M55 90h10v10H55z M0 35h10v10H0z M0 55h10v10H0z M90 35h10v10H90z M90 55h10v10H90z M35 35h30v30H35z M40 40h20v20H40z M70 35h10v10H70z M35 70h10v10H35z M70 70h10v10H70z M85 70h10v10H85z M70 85h10v10H70z M85 85h10v10H85z"/>
+            </svg>
+        </div>
+
+        <p class="pix-info">1. Abra o app do seu banco e escaneie o QR Code.</p>
+        <p class="pix-info">2. Ou copie o código abaixo:</p>
+
+        <!-- PIX Copia e Cola -->
+        <div class="pix-copia-cola">
+            <code id="pix-code">{{ pix_fake }}</code>
+        </div>
+        
+        <!-- Botão Copiar (com JS) -->
+        <button type="button" class="btn-copiar" id="btn-copiar">
+            Copiar Código
+        </button>
+        <div id="toast-copiado" class="toast-copiado">Copiado!</div>
+
+        <!-- Botão de Confirmação -->
+        <a href="{{ url_for('app_routes.pedido_confirmado', pedido_id=pedido.id, metodo='pix') }}" class="btn-checkout" style="margin-top: 25px;">
+            Já Paguei (Simular Confirmação)
+        </a>
+    </div>
+</main>
+
+<script>
+    // Script para o botão "Copiar"
+    const btnCopiar = document.getElementById('btn-copiar');
+    const pixCode = document.getElementById('pix-code').innerText;
+    const toast = document.getElementById('toast-copiado');
+
+    btnCopiar.addEventListener('click', () => {
+        // Tenta usar a API de Clipboard moderna
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(pixCode).then(() => {
+                showToast();
+            }).catch(err => {
+                // Fallback para o método antigo (pode falhar em iframes)
+                fallbackCopyTextToClipboard(pixCode);
+            });
+        } else {
+            // Fallback para navegadores antigos
+            fallbackCopyTextToClipboard(pixCode);
+        }
+    });
+    
+    function fallbackCopyTextToClipboard(text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed"; // Evita scroll
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+            document.execCommand('copy');
+            showToast();
+        } catch (err) {
+            console.error('Fallback: Falha ao copiar texto', err);
+        }
+        document.body.removeChild(textArea);
+    }
+
+    function showToast() {
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2000); // Mostra o toast por 2 segundos
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,96 @@
+.admin-jogos-container {
+    padding: 15px;
+}
+
+.admin-jogos-titulo {
+    font-family: 'Arial Black', sans-serif;
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+.jogos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.jogo-item {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.jogo-img {
+    width: 60px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.jogo-detalhes {
+    flex-grow: 1;
+}
+
+.jogo-nome {
+    margin: 0 0 5px 0;
+    font-size: 1rem;
+    color: #333;
+}
+
+.jogo-plataforma {
+    display: inline-block;
+    background-color: #eee;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.jogo-preco {
+    margin: 0;
+    font-weight: bold;
+    color: #0072BC;
+}
+
+.jogo-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn-acao {
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+}
+
+.btn-editar {
+    background-color: #ffc107; /* Amarelo */
+    color: #333;
+}
+
+.btn-excluir {
+    background-color: #dc3545; /* Vermelho */
+}
+
+.btn-adicionar-novo {
+    display: inline-block;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}

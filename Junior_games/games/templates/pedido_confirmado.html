@@ -1,0 +1,90 @@
+{% extends "homepage.html" %}
+
+{% block style %}
+    {{ super() }} <!-- Herda o CSS da navbar animada -->
+    <!-- Reutiliza o CSS do carrinho para o estilo do card -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/carrinho.css') }}">
+    <style>
+        /* Estilos específicos para esta página limpa */
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #4CAF50; /* Verde Sucesso */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            color: white;
+            font-size: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+
+        .success-title {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .success-message {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        /* Estilo para o link de voltar */
+        .nav-link {
+            display: block;
+            margin: 15px 0;
+            color: #0000EE; /* Azul padrão de link */
+            text-decoration: underline;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        
+        .nav-link:hover {
+            text-decoration: none;
+        }
+    </style>
+{% endblock %}
+
+{% block main1 %}
+<main>
+    <div class="summary-card" style="margin-top: 60px; text-align: center; max-width: 600px; margin-left: auto; margin-right: auto; padding: 40px;">
+        
+        <!-- 1. Ícone de Check -->
+        <div class="success-icon">✓</div>
+        
+        <!-- 2. Pagamento Realizado -->
+        {% if metodo == 'pix' %}
+        <div class="success-title">
+            Pagamento Realizado!
+        </div>
+        {% else %}
+        <div class="success-title">
+            Pedido Confirmado!
+        </div>
+        {% endif %}
+
+        <!-- 3. Obrigado -->
+        <p class="success-message">
+            {% if metodo != 'pix' %}Seu pedido foi recebido e será preparado para entrega. O pagamento será realizado no local.{% else %}Obrigado por comprar na Junior Games!{% endif %}
+            Obrigado por comprar na Junior Games!
+        </p>
+        
+        <!-- 4. Voltar à Página Inicial -->
+        <a href="{{ url_for('app_routes.homepage') }}" class="nav-link">
+            Voltar à Página Inicial
+        </a>
+
+    </div>
+</main>
+{% endblock %}
+
+{% block footer %}
+    <!-- Rodapé vazio -->
+{% endblock %}

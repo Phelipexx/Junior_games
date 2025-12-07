@@ -1,0 +1,65 @@
+{% extends "admin/admin_base.html" %}
+
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/homepage.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_dashboard.css') }}">
+{% endblock %}
+
+{% block header %}
+    <header class="main-header">
+        <img src="{{ url_for('static', filename='imagens/logo.png') }}" alt="Junior Games Logo" class="banner-logo">
+    </header>
+    <nav class="main-nav">
+        <!-- Botão Voltar para o Site -->
+        <a href="{{ url_for('app_routes.homepage') }}" class="btn-icon back-button">
+            <img src="{{ url_for('static', filename='imagens/icone-voltar.png') }}" alt="Voltar" class="nav-icon">
+        </a>
+        
+        <!-- Botão Sair (Logout) -->
+        <a href="{{ url_for('app_routes.admin_logout') }}" class="btn-icon cart-button" style="border-radius: 15px; width: auto; padding: 0 15px; font-weight: bold; font-size: 0.9rem; color: #d32f2f; text-decoration: none;">
+            Sair
+        </a>
+    </nav>
+{% endblock %}
+
+{% block main1 %}
+<main class="dashboard-container">
+    <h2 class="dashboard-titulo">Painel do Admin</h2>
+
+    <div class="dashboard-menu">
+        
+        <!-- Opção 1: Adicionar Jogo -->
+        <a href="{{ url_for('app_routes.admin_adicionar') }}" class="dashboard-card">
+            <div class="icon-circle green">
+                <span class="icon-text">+</span>
+            </div>
+            <h3>Adicionar Jogo</h3>
+            <p>Cadastre novos jogos no catálogo.</p>
+        </a>
+
+        <!-- Opção 2: Gerenciar Jogos -->
+        <a href="{{ url_for('app_routes.admin_jogos') }}" class="dashboard-card">
+            <div class="icon-circle blue">
+                <span class="icon-text">✎</span>
+            </div>
+            <h3>Gerenciar Jogos</h3>
+            <p>Veja, edite ou exclua jogos existentes.</p>
+        </a>
+
+        <!-- Opção 3: Ver Pedidos (CORRIGIDA) -->
+        <!-- Agora aponta para 'admin_pedidos' -->
+        <a href="{{ url_for('app_routes.admin_pedidos') }}" class="dashboard-card">
+            <div class="icon-circle orange">
+                <span class="icon-text">📋</span>
+            </div>
+            <h3>Histórico de Pedidos</h3>
+            <p>Acompanhe as vendas e entregas.</p>
+        </a>
+
+    </div>
+</main>
+{% endblock %}
+
+{% block footer %}
+    <!-- Rodapé vazio -->
+{% endblock %}

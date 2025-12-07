@@ -1,0 +1,67 @@
+<!-- Herda tudo da homepage.html -->
+{% extends "homepage.html" %}
+
+<!-- 1. Sobrescreve o bloco de <style> -->
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/homepage.css') }}">
+{% endblock %}
+
+
+<!-- 2. Sobrescreve o bloco de <header> -->
+{% block header %}
+    <header class="main-header">
+        <img src="{{ url_for('static', filename='imagens/logo.png') }}" alt="Junior Games Logo" class="banner-logo">
+    </header>
+
+    <nav class="main-nav">
+        <!-- Botão Voltar -> Vai para o Dashboard -->
+        <a href="{{ url_for('app_routes.admin_dashboard') }}" class="btn-icon back-button">
+            <img src="{{ url_for('static', filename='imagens/icone-voltar.png') }}" alt="Voltar" class="nav-icon">
+        </a>
+        
+        <!-- Botão Sair (Logout) -->
+        <a href="{{ url_for('app_routes.admin_logout') }}" class="btn-icon cart-button" style="border-radius: 15px; width: auto; padding: 0 15px; font-weight: bold; font-size: 0.9rem; color: #d32f2f; text-decoration: none;">
+            Sair
+        </a>
+    </nav>
+{% endblock %}
+
+
+<!-- 3. Sobrescreve o bloco <main> -->
+{% block main1 %}
+   <main class="admin-container">
+    <h2 class="admin-title">Adicionar Jogo</h2>
+    
+    <form action="{{ url_for('app_routes.admin_adicionar') }}" method="POST" enctype="multipart/form-data" class="admin-form">
+        
+        <label for="nome">Nome do Jogo:</label>
+        <input type="text" id="nome" name="nome" required placeholder="Ex: God of War">
+
+        <label for="plataforma">Plataforma:</label>
+        <select id="plataforma" name="plataforma">
+            <option value="ps2">PlayStation 2</option>
+            <option value="ps3">PlayStation 3</option>
+            <option value="ps4">PlayStation 4</option>
+            <option value="ps5">PlayStation 5</option>
+            <option value="xbox360">Xbox 360</option>
+            <option value="xboxone">Xbox One</option>
+        </select>
+
+        <label for="preco">Preço (R$):</label>
+        <input type="text" id="preco" name="preco" required placeholder="Ex: 150,00">
+
+        <label for="descricao">Descrição do Jogo:</label>
+        <textarea id="descricao" name="descricao" required placeholder="Digite a descrição do jogo" rows="5"></textarea>
+
+        <label for="imagem">Foto da Capa:</label>
+        <input type="file" id="imagem" name="imagem" required accept="image/*">
+
+        <button type="submit" class="btn-salvar">Salvar Jogo</button>
+    </form>
+</main>
+{% endblock %}
+
+<!-- 4. Esconde o rodapé -->
+{% block footer %}
+{% endblock %}

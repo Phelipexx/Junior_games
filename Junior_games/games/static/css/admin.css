@@ -1,0 +1,141 @@
+/* --- CSS para as páginas de Admin (Adicionar e Editar) --- */
+
+body {
+    background-color: #E0F7FA; /* Azul claro para o fundo */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container principal para centralizar o formulário */
+.admin-container {
+    max-width: 500px; /* Largura máxima para o formulário */
+    margin: 30px auto; /* Centraliza horizontalmente e adiciona margem superior/inferior */
+    background-color: #ffffff; /* Fundo branco para o card */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2); /* Sombra mais suave */
+    border: 1px solid #ddd;
+    /* Garante que o padding não estoure a largura em telas pequenas */
+    box-sizing: border-box; 
+    width: 90%; /* Ocupa 90% da tela em dispositivos móveis */
+}
+
+/* Título do formulário */
+.admin-title {
+    font-family: 'Arial Black', 'Verdana', sans-serif;
+    font-size: 1.8rem; /* Título maior */
+    color: #000;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+/* Estilos para o formulário */
+.admin-form {
+    width: 100%; /* Garante que o formulário use toda a largura disponível */
+}
+
+.admin-form label {
+    display: block; /* Cada label em uma nova linha */
+    margin-bottom: 8px;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+/* Agrupa todos os inputs para garantir estilo consistente */
+.admin-form input[type="text"],
+.admin-form select,
+.admin-form textarea {
+    width: 100%; /* Ocupa 100% da largura do pai (.admin-form) */
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    /* Inclui padding e border na largura total */
+    box-sizing: border-box; 
+    font-family: Arial, sans-serif; /* Consistência da fonte */
+}
+
+/* Estilo específico para a textarea */
+.admin-form textarea {
+    min-height: 100px; /* Altura mínima para a descrição */
+    resize: vertical; /* Permite redimensionar apenas verticalmente */
+}
+
+/* Estilo para o input de arquivo (Foto da Capa) */
+.admin-form input[type="file"] {
+    margin-top: 10px;
+    padding: 10px 0; /* Pequeno padding vertical */
+    border: none; /* Remover borda padrão */
+    background: none; /* Remover fundo padrão */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* [NOVO] Estilos para a pré-visualização da imagem na edição */
+.image-preview-container {
+    margin-bottom: 15px;
+    text-align: center;
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px dashed #ccc;
+}
+
+.current-image-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.current-image-preview {
+    max-width: 150px; /* Limita a largura da imagem */
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+
+/* Botão Salvar/Editar Jogo */
+.btn-salvar {
+    display: block; /* Botão em nova linha */
+    width: 100%; /* Ocupa a largura total do container */
+    padding: 15px;
+    margin-top: 30px;
+    background-color: #ffc107; /* Amarelo para edição (ou mantenha verde #8CC63F se preferir) */
+    color: #333; /* Texto escuro no amarelo para contraste */
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    box-sizing: border-box; /* Para garantir que o padding não estoure */
+}
+
+.btn-salvar:hover {
+    background-color: #e0a800; /* Amarelo mais escuro no hover */
+    transform: translateY(-2px); /* Efeito de "subir" */
+}
+
+/* Link "Voltar ao Site" */
+.admin-voltar {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #0072BC; /* Azul */
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.admin-voltar:hover {
+    text-decoration: underline;
+}

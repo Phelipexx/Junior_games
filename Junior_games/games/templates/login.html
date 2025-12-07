@@ -1,0 +1,64 @@
+{% extends "homepage.html" %}
+
+{% block title %}Login - Junior Games{% endblock %}
+
+{% block navbar %}
+    <!-- Este bloco está vazio de propósito para não mostrar a navbar na página de login -->
+{% endblock %}
+
+{% block main1 %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="card p-3" style="width: 100%; max-width: 400px; max-height: 750px; overflow-y: auto; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+        <div class="card-body">
+            <h3 class="card-title text-center mb-4">Acessar minha conta</h3>
+            
+            <!-- Bloco para exibir mensagens flash (erros, sucesso) -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'danger' if category == 'error' else category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('app_routes.login') }}">
+                <!-- Campo de Email com Floating Label -->
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" id="email" name="email" placeholder="seu@email.com" required>
+                    <label for="email">Email</label>
+                </div>
+                <!-- Campo de Senha com Floating Label -->
+                <div class="form-floating mb-3">
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Senha" required>
+                    <label for="password">Senha</label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 rounded-pill">Entrar</button>
+            </form>
+            <div class="text-center mt-3">
+                <p class="mb-2">Não tem uma conta?</p>
+                <a href="{{ url_for('app_routes.registrar') }}" class="btn btn-outline-secondary w-100 rounded-pill">Crie uma agora</a>
+            </div>
+            <div class="text-center mt-3">
+                <a href="{{ url_for('app_routes.homepage') }}">Continuar sem login</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block footer %}
+<!-- Rodapé compacto para a página de login -->
+<footer class="main-footer" style="padding: 1.5rem 0; text-align: center;">
+    <div class="social-icons" style="display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap;">
+        <a href="https://www.instagram.com/junior_games_ptu/" target="_blank" class="social-link" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit;">
+            <img src="{{ url_for('static', filename='imagens/insta.png') }}" alt="Instagram" class="social-icon" style="width: 24px; height: 24px;">
+            <span style="font-size: 0.9rem;">@junior_games_ptu</span> 
+        </a>
+        <a href="https://wa.me/553897538898" target="_blank" class="social-link" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit;">
+            <img src="{{ url_for('static', filename='imagens/whats.png') }}" alt="WhatsApp" class="social-icon" style="width: 24px; height: 24px;">
+            <span style="font-size: 0.9rem;">(38) 9753-8898</span> 
+        </a>
+    </div>
+    <p style="margin-top: 1rem; font-size: 0.8rem; color: #6c757d;">&copy; 2025 Junior Games</p>
+</footer>
+{% endblock %}

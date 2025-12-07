@@ -1,0 +1,50 @@
+{% extends "homepage.html" %}
+
+{% block title %}Criar Conta - Junior Games{% endblock %}
+
+{% block navbar %}
+    <!-- Bloco vazio para não mostrar a navbar principal -->
+{% endblock %}
+
+{% block main1 %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="card p-3" style="width: 100%; max-width: 400px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); position: relative;">
+        <div class="card-body">
+            <!-- Ícone de voltar posicionado dentro do card -->
+            <a href="{{ url_for('app_routes.login') }}" style="position: absolute; top: 15px; left: 15px;">
+                <img src="{{ url_for('static', filename='imagens/icone-voltar.png') }}" alt="Voltar para o Login" style="width: 30px;">
+            </a>
+
+            <h3 class="card-title text-center mb-4">Criar nova conta</h3>
+            
+            <!-- Bloco para exibir mensagens flash (erros, sucesso) -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'danger' if category == 'error' else category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('app_routes.registrar') }}">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="username" name="username" placeholder="Seu nome de usuário" required>
+                    <label for="username">Nome de Usuário</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" id="email" name="email" placeholder="seu@email.com" required>
+                    <label for="email">Email</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Crie uma senha" required>
+                    <label for="password">Senha</label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 rounded-pill">Criar Conta</button>
+            </form>
+            <div class="text-center mt-3">
+                <!-- Conteúdo do rodapé do card, se necessário -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+/* =========================================
+   ESTILOS DO CATÁLOGO (LISTA DE JOGOS)
+   ========================================= */
+
+/* Título "Jogos de ps4" (do catalogo.html) */
+.catalogo-titulo {
+    text-align: center;
+    /* Fonte estilo divertido, similar à imagem */
+    font-family: "Comic Sans MS", "Chalkboard SE", sans-serif; 
+    font-size: 2rem;
+    margin: 10px 0 20px 0;
+    color: #000;
+}
+
+/* Lista de Jogos (Container) (do catalogo.html) */
+.lista-jogos {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Espaço entre os cards de jogo */
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 0 15px 40px 15px; /* Adiciona padding lateral */
+    box-sizing: border-box; /* Garante que o padding não estoure a largura */
+}
+
+/* O Card do Jogo individual (do catalogo.html) */
+.card-jogo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    /* Fundo branco transparente como na imagem: */
+    background: rgba(255,255,255,0.3); 
+    border-radius: 10px;
+}
+
+/* Imagem da Capa (do catalogo.html) */
+.img-capa {
+    width: 110px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Informações (lado direito da foto) (do catalogo.html) */
+.info-jogo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    flex-grow: 1; /* Faz esta div ocupar o espaço restante */
+}
+
+.titulo-jogo {
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin: 0 0 5px 0;
+    color: #000;
+}
+
+.valor-jogo {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0 0 10px 0;
+    color: #000;
+    line-height: 1.2;
+}
+
+/* Botão Adicionar ao Carrinho (do catalogo.html) */
+.btn-adicionar {
+    background: linear-gradient(to bottom, #f9f047, #e6d200); /* Amarelo Degradê */
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 3px 4px rgba(0,0,0,0.2);
+    color: #000;
+    width: 100%; /* Ocupa toda a largura da div .info-jogo */
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.btn-adicionar:hover {
+    transform: scale(1.05);
+}

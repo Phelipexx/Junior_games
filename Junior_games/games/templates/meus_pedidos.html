@@ -1,0 +1,63 @@
+{% extends "homepage.html" %}
+
+{% block title %}Meus Pedidos - Junior Games{% endblock %}
+
+{% block style %}
+    {{ super() }}
+    <style>
+        .order-card {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+        .order-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: bold;
+        }
+        .item-list-img {
+            width: 60px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    </style>
+{% endblock %}
+
+{% block main1 %}
+<main class="container mt-4">
+    <h1 class="mb-4 text-center">Meus Pedidos</h1>
+
+    {% if pedidos %}
+        {% for pedido in pedidos %}
+        <div class="card order-card">
+            <div class="card-header order-header d-flex justify-content-between">
+                <span>Pedido #{{ pedido.id }}</span>
+                <span>{{ pedido.data_pedido.strftime('%d/%m/%Y') }}</span>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    {% for item in pedido.itens %}
+                    <li class="list-group-item d-flex align-items-center">
+                        <img src="{{ url_for('static', filename='imagens/jogos/' + item.jogo.imagem) }}" alt="{{ item.jogo.nome }}" class="item-list-img me-3">
+                        <div class="flex-grow-1">{{ item.jogo.nome }} (x{{ item.quantidade }})</div>
+                        <div>R$ {{ "%.2f"|format(item.preco_unitario * item.quantidade) }}</div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center">
+                <strong>Status: <span class="badge bg-{{ 'success' if pedido.status == 'Concluído' else 'warning' }}">{{ pedido.status }}</span></strong>
+                <strong>Total: R$ {{ "%.2f"|format(pedido.valor_total) }}</strong>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="text-center">
+            <p>Você ainda não fez nenhum pedido.</p>
+            <a href="{{ url_for('app_routes.homepage') }}" class="btn btn-primary rounded-pill">Ver jogos</a>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

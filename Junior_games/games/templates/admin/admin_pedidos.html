@@ -1,0 +1,91 @@
+{% extends "admin/admin_base.html" %}
+
+{% block title %}Pedidos Recebidos - Admin{% endblock %}
+
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_pedidos.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="admin-pedidos-container">
+
+    <h2 class="admin-pedidos-titulo">Pedidos Recebidos</h2>
+
+    {% if not pedidos %}
+        <p style="text-align: center; color: #555;">Nenhum pedido recebido ainda.</p>
+    {% else %}
+        {% for pedido in pedidos %}
+        <div class="pedido-card">
+
+            <div class="pedido-header">
+                <h3>Pedido #{{ pedido.id }}</h3>
+
+                <div class="header-info">
+                    <span class="data-pedido">
+                        {{ pedido.data_pedido_local.strftime('%d/%m/%Y às %H:%M') }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Status -->
+            <div class="pedido-status status-{{ pedido.status|lower }}">
+                {{ pedido.status }}
+            </div>
+
+            <!-- Informações do Cliente -->
+            <div class="cliente-info">
+                <strong>Cliente:</strong> {{ pedido.nome_comprador }} <br>
+                <strong>Telefone:</strong> {{ pedido.telefone_comprador }} <br>
+                <strong>CPF:</strong> {{ pedido.cpf_comprador }}
+            </div>
+
+            <!-- Informações de Entrega -->
+            <div class="pedido-info">
+                <strong>Total: R$ {{ "%.2f"|format(pedido.valor_total)|replace('.', ',') }}</strong><br>
+
+                <span class="entrega-tipo">
+                    {{ 'Entrega' if pedido.tipo_entrega == 'frete' else 'Retirada' }}
+                </span><br>
+
+                {% if pedido.endereco_entrega %}
+                    <p><strong>Endereço:</strong> {{ pedido.endereco_entrega }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Lista de Itens -->
+            <div class="itens-lista">
+                <strong>Itens:</strong>
+                <ul>
+                    {% for item in pedido.itens %}
+                    <li>
+                        <img src="{{ url_for('static', filename='imagens/jogos/' + item.jogo.imagem) }}" 
+                             alt="{{ item.jogo.nome }}" 
+                             class="item-img-admin">
+
+                        <span class="item-qty">x{{ item.quantidade }}</span>
+                        <span class="item-nome">
+                            {{ item.jogo.nome }} ({{ item.jogo.plataforma|upper }})
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Botão do Admin -->
+            <div class="pedido-acao">
+                {% if pedido.status == "Pendente" %}
+                    <a href="{{ url_for('app_routes.concluir_pedido', pedido_id=pedido.id) }}" 
+                       class="btn-concluir">
+                        Marcar como Entregue/Retirado
+                    </a>
+                {% else %}
+                    <span class="pedido-concluido">Pedido Concluído</span>
+                {% endif %}
+            </div>
+
+        </div>
+        {% endfor %}
+    {% endif %}
+
+</main>
+{% endblock %}

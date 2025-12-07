@@ -1,0 +1,206 @@
+/* --- CSS para a Página de Admin (Ver Pedidos) --- */
+
+.admin-pedidos-container {
+    padding: 10px;
+}
+
+.admin-pedidos-titulo {
+    font-family: 'Arial Black', 'Verdana', sans-serif;
+    font-size: 1.5rem; /* 24px */
+    color: #000;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Card de Pedido Individual */
+.pedido-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    border: 1px solid #eee;
+}
+
+.pedido-header {
+    background-color: #f9f9f9;
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.pedido-header h3 {
+    margin: 0;
+    color: #333;
+    font-family: 'Arial Black', sans-serif;
+}
+
+/* [CORRIGIDO] Container para data e status */
+.header-info {
+    display: flex;
+    align-items: center; /* Alinha lado a lado */
+    gap: 10px; /* Espaço entre a data e o status */
+    flex-shrink: 0; /* Impede que esprema em telas pequenas */
+}
+
+.data-pedido {
+    font-size: 0.8rem;
+    color: #777;
+    font-weight: bold;
+    white-space: nowrap; /* Impede que a data quebre a linha */
+}
+
+.pedido-info {
+    padding: 15px;
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.6;
+    border-bottom: 1px solid #f0f0f0; /* Separa dos itens */
+}
+
+.pedido-info strong {
+    color: #000;
+    font-size: 1.1rem;
+}
+
+.entrega-tipo {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+    margin-left: 10px;
+    text-transform: uppercase;
+}
+
+.entrega-frete {
+    background-color: #0072BC; /* Azul */
+}
+.entrega-retirada {
+    background-color: #8CC63F; /* Verde */
+}
+
+.endereco-pedido {
+    font-size: 0.9rem;
+    color: #555;
+    background-color: #f7f7f7;
+    border: 1px solid #eee;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+/* --- Estilo para Info do Cliente --- */
+.cliente-info {
+    padding: 15px;
+    background-color: #fdfdfd;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+.cliente-info strong {
+    color: #333;
+}
+
+
+/* Lista de Itens no Pedido */
+.itens-lista {
+    padding: 15px; 
+}
+
+.itens-lista strong {
+    color: #333;
+    display: block; 
+    margin-bottom: 10px;
+}
+
+.itens-lista ul {
+    list-style: none;
+    padding-left: 0; /* Removido o padding e a borda */
+    margin: 0;
+}
+
+.itens-lista li {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    padding: 8px 0;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f7f7f7; 
+}
+.itens-lista li:last-child {
+    border-bottom: none; 
+}
+
+.item-img-admin {
+    width: 40px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #eee;
+}
+
+.itens-lista li div {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-qty {
+    font-weight: bold;
+    color: #000;
+}
+.item-nome {
+    color: #666;
+}
+
+/* --- [NOVO] Estilos de Status e Ação --- */
+.pedido-status {
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 99px; /* Pílula */
+    text-transform: uppercase;
+}
+.status-pendente {
+    background-color: #fef08a; /* Amarelo */
+    color: #713f12; /* Castanho escuro */
+}
+.status-concluido { /* Corrigido de 'concluído' para 'concluido' para bater com o CSS */
+    background-color: #bbf7d0; /* Verde claro */
+    color: #166534; /* Verde escuro */
+}
+
+.pedido-acao {
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-top: 1px solid #eee;
+    border-radius: 0 0 10px 10px;
+}
+
+.btn-concluir {
+    display: block;
+    text-align: center;
+    background-color: #0072BC; /* Azul */
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+.btn-concluir:hover {
+    background-color: #005a99; /* Azul escuro */
+}
+
+.pedido-concluido {
+    display: block;
+    text-align: center;
+    font-weight: bold;
+    color: #166534; /* Verde escuro */
+    font-size: 0.9rem;
+    padding: 12px 0;
+}

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Página Inicial - Junior Games{% endblock %}
+{% block style %}
+    {{ super() }}
+    <style>
+        #main-navbar { position: sticky; top: 0; z-index: 1030; transition: top 0.3s; }
+        .navbar-hidden { top: -100px !important; }
+    </style>
+{% endblock %}
+{% block content %}
+{% block header %}
+<header class="main-header">
+    <img src="{{ url_for('static', filename='imagens/logo.png') }}" class="banner-logo">
+</header>
+{% endblock %}
+{% block navbar %}
+<nav id="main-navbar" class="navbar navbar-light bg-light shadow-sm">
+    <div class="container-fluid">
+        {% if show_back_button %}
+        <a href="#" onclick="history.back(); return false;" class="navbar-brand">
+            <img src="{{ url_for('static', filename='imagens/icone-voltar.png') }}" style="width:30px;">
+        </a>
+        {% endif %}
+        <div class="dropdown ms-auto">
+            <a href="#" class="d-block link-dark dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle">
+                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                    <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                </svg>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end text-small" aria-labelledby="dropdownUser1">
+
+                {% if current_user and current_user.is_authenticated and current_user.role == 'admin' %}
+                    <li><a class="dropdown-item" href="{{ url_for('app_routes.logout') }}">Sair</a></li>
+
+                {% elif current_user and current_user.is_authenticated and current_user.role == 'cliente' %}
+                    <li><a class="dropdown-item" href="{{ url_for('app_routes.meus_pedidos') }}">📦 Meus Pedidos</a></li>
+                    <li><a class="dropdown-item" href="{{ url_for('app_routes.carrinho') }}">🛒 Carrinho</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="{{ url_for('app_routes.logout') }}">Sair</a></li>
+
+                {% else %}
+                    <li><a class="dropdown-item" href="{{ url_for('app_routes.login') }}">🔑 Fazer Login</a></li>
+                    <li><a class="dropdown-item" href="{{ url_for('app_routes.registrar') }}">📝 Criar Conta</a></li>
+                    <li><a class="dropdown-item" href="{{ url_for('app_routes.carrinho') }}">🛒 Carrinho</a></li>
+                {% endif %}
+
+            </ul>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+<main>
+{% block main1 %}
+<h1>🎮 Junior Games</h1>
+<h2>Escolha seu console</h2>
+<div class="consoles">
+    <a href="{{ url_for('app_routes.catalogo', plataforma_escolhida='ps2') }}" class="btn-console ps2">PlayStation 2</a>
+    <a href="{{ url_for('app_routes.catalogo', plataforma_escolhida='ps3') }}" class="btn-console ps3">PlayStation 3</a>
+    <a href="{{ url_for('app_routes.catalogo', plataforma_escolhida='ps4') }}" class="btn-console ps4">PlayStation 4</a>
+    <a href="{{ url_for('app_routes.catalogo', plataforma_escolhida='ps5') }}" class="btn-console ps5">PlayStation 5</a>
+    <a href="{{ url_for('app_routes.catalogo', plataforma_escolhida='xbox360') }}" class="btn-console xbox360">Xbox 360</a>
+    <a href="{{ url_for('app_routes.catalogo', plataforma_escolhida='xboxone') }}" class="btn-console xboxone">Xbox One</a>
+</div>
+{% endblock %}
+</main>
+{% block footer %}
+<footer class="main-footer">
+    <div class="social-icons">
+        <a href="https://www.instagram.com/junior_games_ptu/" class="social-link">
+            <img src="{{ url_for('static', filename='imagens/insta.png') }}" class="social-icon"><span>@junior_games_ptu</span>
+        </a>
+        <a href="https://wa.me/553897538898" class="social-link">
+            <img src="{{ url_for('static', filename='imagens/whats.png') }}" class="social-icon"><span>(38) 9753-8898</span>
+        </a>
+        <p>&copy; 2025 Junior Games</p>
+    </div>
+</footer>
+{% endblock %}
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let lastScrollTop = 0;
+    const navbar = document.getElementById('main-navbar');
+    if (navbar) {
+        const navbarHeight = navbar.offsetHeight;
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop && scrollTop > navbarHeight) {
+                navbar.classList.add('navbar-hidden');
+            } else {
+                navbar.classList.remove('navbar-hidden');
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+    }
+});
+</script>
+{% endblock %}

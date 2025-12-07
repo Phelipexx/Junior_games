@@ -1,0 +1,59 @@
+{% extends "homepage.html" %}
+
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/homepage.css') }}">
+{% endblock %}
+
+{% block header %}
+    <header class="main-header">
+        <img src="{{ url_for('static', filename='imagens/logo.png') }}" alt="Junior Games Logo" class="banner-logo">
+    </header>
+    <nav class="main-nav">
+        <a href="{{ url_for('app_routes.admin_jogos') }}" class="btn-icon back-button">
+            <img src="{{ url_for('static', filename='imagens/icone-voltar.png') }}" alt="Voltar" class="nav-icon">
+        </a>
+
+        <!-- Botão Sair (Logout) -->
+        <a href="{{ url_for('app_routes.admin_logout') }}" class="btn-icon cart-button" style="border-radius: 15px; width: auto; padding: 0 15px; font-weight: bold; font-size: 0.9rem; color: #d32f2f; text-decoration: none;">
+            Sair
+        </a>
+    </nav>
+{% endblock %}
+
+{% block main1 %}
+    <main class="admin-container">
+        <h2 class="admin-title">Editar Jogo</h2>
+        
+        <form method="POST" enctype="multipart/form-data" class="admin-form">
+            
+            <label for="nome">Nome do Jogo:</label>
+            <input type="text" id="nome" name="nome" value="{{ jogo.nome }}" required>
+
+            <label for="plataforma">Plataforma:</label>
+            <select id="plataforma" name="plataforma">
+                <option value="ps2" {% if jogo.plataforma == 'ps2' %}selected{% endif %}>PlayStation 2</option>
+                <option value="ps3" {% if jogo.plataforma == 'ps3' %}selected{% endif %}>PlayStation 3</option>
+                <option value="ps4" {% if jogo.plataforma == 'ps4' %}selected{% endif %}>PlayStation 4</option>
+                <option value="ps5" {% if jogo.plataforma == 'ps5' %}selected{% endif %}>PlayStation 5</option>
+                <option value="xbox360" {% if jogo.plataforma == 'xbox360' %}selected{% endif %}>Xbox 360</option>
+                <option value="xboxone" {% if jogo.plataforma == 'xboxone' %}selected{% endif %}>Xbox One</option>
+            </select>
+
+            <label for="preco">Preço (R$):</label>
+            <input type="text" id="preco" name="preco" value="{{ '%.2f'|format(jogo.preco)|replace('.', ',') }}" required>
+
+            <label for="descricao">Descrição do Jogo:</label>
+            <textarea id="descricao" name="descricao" required rows="5">{{ jogo.descricao }}</textarea>
+
+            <label for="imagem">Alterar Capa (Opcional):</label>
+            <input type="file" id="imagem" name="imagem" accept="image/*">
+            <p style="font-size: 0.8rem; color: #666;">Atual: {{ jogo.imagem }}</p>
+
+            <button type="submit" class="btn-salvar">Salvar Alterações</button>
+        </form>
+    </main>
+{% endblock %}
+
+{% block footer %}
+{% endblock %}
